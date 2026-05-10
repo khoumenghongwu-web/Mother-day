@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Mother's Day</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(to right, #ff9a9e, #fad0c4);
+    overflow: hidden;
+}
+
+/* Center card */
+.container {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    animation: fadeIn 2s ease;
+}
+
+h1 {
+    color: #ff4d6d;
+}
+
+img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin: 15px 0;
+}
+
+button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 25px;
+    background: #ff4d6d;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #e63950;
+}
+
+/* Heart */
+.heart {
+    font-size: 40px;
+    animation: beat 1s infinite;
+}
+
+/* Floating flowers */
+.flower {
+    position: absolute;
+    top: -50px;
+    font-size: 24px;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh);
+    }
+}
+
+/* Animations */
+@keyframes beat {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+    <div class="card">
+        <div class="heart">❤️</div>
+        <h1>Happy Mother's Day</h1>
+
+        <!-- Mom Photo -->
+        <img src="../IMG_9049.JPG" alt="Mom">
+
+        <p id="message">ចុចប៊ូតុងខាងក្រោម 💕</p>
+        <button onclick="startTyping()"> ម៉ាក់ចុចប៊ូតុងខាងក្រោម</button>
+    </div>
+</div>
+
+<script>
+// Typing effect
+const text = "Thank you Mom for your endless love, care, and support 💖 I love you so much!";
+let i = 0;
+
+function startTyping() {
+    document.getElementById("message").innerHTML = "";
+    i = 0;
+    typing();
+}
+
+function typing() {
+    if (i < text.length) {
+        document.getElementById("message").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typing, 50);
+    }
+}
+
+// Floating flowers generator
+function createFlower() {
+    const flower = document.createElement("div");
+    flower.classList.add("flower");
+    flower.innerHTML = "🌸";
+
+    flower.style.left = Math.random() * 100 + "vw";
+    flower.style.animationDuration = (3 + Math.random() * 5) + "s";
+
+    document.body.appendChild(flower);
+
+    setTimeout(() => {
+        flower.remove();
+    }, 8000);
+}
+
+// Generate flowers continuously
+setInterval(createFlower, 500);
+</script>
+
+</body>
+</html>
